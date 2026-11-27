@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marocha Ian Nyaata</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: cursor-reactive dot-field hero > ticker > light "about" band > dot-map of Africa > career as a video-edit timeline > mixing-desk skills > disciplines > magenta contact band. Navy and magenta come straight from the CV. Committed single dark look by choice. */
+:root{
+  --bg:#0C1120; --bg2:#141B2F; --bg3:#1B2440; --line:#2B3555;
+  --fg:#EEEDF6; --mute:#A3AAC4;
+  --mag:#D44FCE; --magd:#8F2589; --ice:#8DB4FF;
+  --paper:#D2D3D8; --ink:#1B2236; --dark:#1A0B1A;
+  --display:'Syne','Arial Black',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+section[id],header[id]{scroll-margin-top:64px}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+.eyebrow{font:500 .75rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0}
+h2{font:800 clamp(2rem,5.2vw,4rem)/1.02 var(--display);letter-spacing:-.02em;margin:.5rem 0 0;text-wrap:balance}
+.lede{color:var(--mute);max-width:56ch;margin:1rem 0 0}
+.band{padding-block:clamp(3.5rem,8vw,7rem)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.3rem;border-radius:999px;background:var(--mag);color:var(--dark);font:700 .86rem var(--body);text-decoration:none;border:1px solid var(--mag);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:#E36CDD}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--mag);background:transparent}
+.btn.sm{padding:.45rem .95rem;font-size:.74rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,17,32,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1.25rem;height:56px}
+.nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--mag)}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:700 .85rem var(--display);letter-spacing:.08em;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.nav ul{display:flex;gap:1.3rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mute);transition:color .2s}
+.nav ul a:hover{color:var(--fg)}
+@media(max-width:820px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(110% 80% at 85% 0%,#1E2750 0%,transparent 60%),var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-in{position:relative;padding-block:clamp(3rem,8vw,6.5rem) clamp(2.5rem,6vw,4.5rem)}
+.name{font:800 clamp(2rem,9.6vw,9.2rem)/.92 var(--display);letter-spacing:-.035em;margin:1.2rem 0 0;display:flex;flex-direction:column}
+.name .ln{display:block;white-space:nowrap}
+.name .ln + .ln{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.name .ch{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s,-webkit-text-stroke-color .2s}
+.name .ch:hover{transform:translateY(-.09em) rotate(-5deg);color:var(--mag);-webkit-text-stroke-color:var(--mag)}
+.name .sp{display:inline-block;width:.28em}
+.role{margin:1.7rem 0 0;font:500 clamp(.78rem,1.5vw,.95rem) var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--mag)}
+.lead{font:700 clamp(1.4rem,3.4vw,2.4rem)/1.15 var(--display);margin:1rem 0 0;max-width:22ch;letter-spacing:-.01em}
+.rot{display:block;color:var(--mag);min-height:1.2em}
+.rot span{display:inline-block;animation:rin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rin{from{opacity:0;transform:translateY(.5em)}}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hint{margin:1.6rem 0 0;font:400 .72rem var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+
+/* ticker */
+.ticker{background:var(--mag);color:var(--dark);overflow:hidden;white-space:nowrap;border-bottom:1px solid #000}
+.tk{display:inline-flex;animation:tk 42s linear infinite;padding-block:.85rem}
+.tk span{font:800 clamp(1rem,2.4vw,1.5rem) var(--display);text-transform:uppercase;display:inline-flex;align-items:center;gap:2.2rem;padding-right:2.2rem}
+.tk span::after{content:"";width:.5em;height:.5em;background:var(--dark);transform:rotate(45deg)}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* about */
+.paper{background:var(--paper);color:var(--ink)}
+.paper .eyebrow{color:#4C5470}
+.paper h2 em{font-style:normal;color:var(--magd)}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.tab{font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1rem;border-radius:999px;border:1px solid #8E94AB;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#tabpanel{font-size:1.1rem;min-height:11rem;max-width:60ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;border-top:1px solid #8E94AB;padding-top:1.4rem}
+.stat b{display:block;font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--display);color:var(--magd);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;display:block;margin-top:.3rem}
+@media(max-width:860px){.about{grid-template-columns:1fr}#tabpanel{min-height:0}}
+
+/* reach */
+.reach{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;margin-top:2.5rem}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--bg2);aspect-ratio:1/1.02;width:100%}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap-note{font:400 .7rem var(--mono);letter-spacing:.08em;color:var(--mute);margin:.7rem 0 0}
+.cl{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.cb{font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.cb:hover{border-color:var(--mag)}
+.cb[aria-pressed="true"]{background:var(--mag);border-color:var(--mag);color:var(--dark)}
+.card{border:1px solid var(--line);background:var(--bg2);padding:1.5rem;border-radius:6px;min-height:12rem}
+.card h3{font:800 clamp(1.6rem,3vw,2.2rem)/1.1 var(--display);margin:.3rem 0 .7rem}
+.card p{margin:0}
+.sub{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mag);margin:0}
+@media(max-width:860px){.reach{grid-template-columns:1fr}}
+
+/* timeline */
+.tl-head{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:flex-end;justify-content:space-between}
+.tl-scroll{overflow-x:auto;margin-top:2.2rem;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
+.tl{--lab:64px;min-width:820px;padding:2.6rem 3rem 1.4rem calc(1.4rem + var(--lab));position:relative}
+.area{position:relative}
+.ruler{height:48px;position:relative;cursor:ew-resize;touch-action:none;border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.tick{position:absolute;top:0;height:100%;border-left:1px solid var(--line);padding:.35rem 0 0 .4rem;font:500 .7rem var(--mono);color:var(--mute)}
+.lane{position:relative;margin-top:.6rem}
+.lane::before{content:"";position:absolute;left:0;right:0;top:17px;border-top:1px dashed rgba(163,170,196,.28);pointer-events:none}
+.lane.work{height:122px}
+.lane.study{height:84px;margin-top:.8rem}
+.lane.study::before{top:14px}
+.lane-lab{position:absolute;left:calc(-1 * var(--lab));top:9px;font:500 .66rem var(--mono);letter-spacing:.16em;color:var(--mute)}
+.gl{position:absolute;top:48px;bottom:0;border-left:1px solid rgba(43,53,85,.55);pointer-events:none}
+.clip{--c:212,79,206;position:absolute;top:0;height:100%;z-index:6;background:none;border:0;padding:0;margin:0;color:var(--fg);cursor:pointer;text-align:left;font:inherit}
+.clip .bar{position:absolute;left:0;top:0;width:100%;display:block;box-sizing:border-box;height:34px;border-radius:7px;border:1px solid rgba(var(--c),.9);background:linear-gradient(180deg,rgba(var(--c),.42),rgba(var(--c),.22));padding:0 .8rem;font:700 .78rem/32px var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:box-shadow .25s,background .25s,transform .25s}
+.clip .flag{position:absolute;left:0;top:calc(48px + var(--row,0) * 46px);padding:.1rem .5rem .1rem 0;white-space:nowrap;font-size:.72rem;line-height:1.35;color:var(--mute);transition:color .2s}
+.clip .flag b{display:block;color:var(--fg);font-weight:700;font-size:.8rem}
+.clip .flag b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:rgb(var(--c));margin-right:.45rem;vertical-align:.05em}
+.clip .flag::before{content:"";position:absolute;left:3px;bottom:100%;width:1px;height:calc(14px + var(--row,0) * 46px);background:rgba(var(--c),.55)}
+.clip.on .bar{background:rgb(var(--c));color:#0C1120;box-shadow:0 0 0 2px var(--fg),0 0 28px rgba(var(--c),.6)}
+.clip.on .flag{color:var(--fg)}
+.clip:hover .bar{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.clip.on:hover .bar{box-shadow:0 0 0 2px var(--fg),0 0 28px rgba(var(--c),.6)}
+.clip.study{--c:141,180,255}
+.clip.study .bar{width:16px;height:16px;padding:0;border-radius:3px;background:rgba(var(--c),.3);transform:translate(-8px,6px) rotate(45deg)}
+.clip.study:hover .bar{transform:translate(-8px,6px) rotate(45deg) scale(1.2)}
+.clip.study .flag{top:calc(38px + var(--row,0) * 46px);left:-3px}
+.clip.study .flag::before{height:calc(13px + var(--row,0) * 46px)}
+.clip.study .flag.rt{left:auto;right:-3px;text-align:right;padding:.1rem 0 .1rem .5rem}
+.clip.study .flag.rt::before{left:auto;right:3px}
+.clip.study .flag.rt b::before{display:none}
+.clip.study .flag.rt b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:rgb(var(--c));margin-left:.45rem;vertical-align:.05em}
+.clip.study.on .bar{background:rgb(var(--c));box-shadow:0 0 0 2px var(--fg),0 0 24px rgba(var(--c),.6)}
+.ph{position:absolute;top:0;bottom:0;left:0;width:0;z-index:7;pointer-events:none}
+.ph::before{content:"";position:absolute;left:-1px;top:-14px;bottom:0;width:2px;background:var(--fg);box-shadow:0 0 14px rgba(255,255,255,.35)}
+.ph-tag{position:absolute;left:0;top:-38px;transform:translateX(-50%);background:var(--fg);color:var(--ink);font:500 .72rem var(--mono);padding:.2rem .55rem;border-radius:3px;white-space:nowrap;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.detail{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.2rem,4vw,3rem);margin-top:1.4rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--line);border-radius:6px;background:var(--bg2);min-height:21rem}
+.detail.swap > *{animation:swap .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.detail h3{font:800 clamp(1.5rem,3vw,2.3rem)/1.1 var(--display);margin:.4rem 0}
+.detail .org{margin:0;color:var(--mute)}
+.detail .per{margin:.9rem 0 0;color:var(--ice);font-size:.85rem}
+.detail ul{padding-left:1.1rem;margin:.5rem 0 1.2rem}
+.detail li{margin:.4rem 0}
+.detail .sub:not(:first-child){margin-top:.4rem}
+@media(max-width:860px){.detail{grid-template-columns:1fr;min-height:0}}
+
+/* mixing desk */
+.desk{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(72px,1fr);gap:.4rem;margin-top:2.2rem;padding:1.6rem 1rem 1.2rem;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,var(--bg2),var(--bg));overflow-x:auto}
+.ch{display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.mt{display:flex;flex-direction:column-reverse;gap:3px}
+.seg{display:block;width:20px;height:7px;border-radius:1px;background:#222B48}
+.seg.on{background:var(--ice)}
+.seg.hi{background:var(--mag)}
+.fd{position:relative;width:36px;height:150px;touch-action:none;cursor:ns-resize}
+.fd::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:6px;margin-left:-3px;background:#080C18;border:1px solid var(--line);border-radius:3px}
+.cap{position:absolute;left:0;width:36px;height:22px;border-radius:3px;bottom:calc(var(--v,0) * 128px);background:linear-gradient(#EDEDF3,#A5AABF);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.cap::after{content:"";position:absolute;left:5px;right:5px;top:10px;height:2px;background:var(--magd)}
+.val{font-size:.78rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.nm{font:500 .66rem/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center;min-height:2.5em}
+.desk-ctl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
+.groups h3{font:700 1.05rem var(--display);margin:0 0 .6rem}
+.chip{display:inline-block;padding:.3rem .75rem;border:1px solid var(--line);border-radius:999px;font:500 .76rem var(--mono);margin:.25rem .25rem 0 0;transition:border-color .2s,color .2s,transform .2s}
+.chip:hover{border-color:var(--mag);color:var(--mag);transform:translateY(-2px)}
+@media(max-width:860px){.groups{grid-template-columns:1fr;gap:1.4rem}}
+
+/* disciplines */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.tile{border:1px solid var(--line);background:var(--bg2);padding:1.2rem;border-radius:6px;transition:transform .25s,border-color .25s}
+.tile:hover{transform:translateY(-4px);border-color:var(--mag)}
+.art{height:150px;margin-bottom:1rem;display:grid;place-items:center;background:var(--bg);border-radius:4px;border:1px solid var(--line);overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.tile h3{font:700 1.15rem var(--display);margin:0 0 .35rem}
+.tile p{margin:0;color:var(--mute);font-size:.92rem}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}}
+.spin{animation:spin 18s linear infinite;transform-origin:100px 60px}
+.tile:hover .spin{animation-duration:3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.b{transform-box:fill-box;transform-origin:bottom;animation:bar 2.4s ease-in-out infinite}
+@keyframes bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.slide{animation:slide 7s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes slide{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(-92px)}66%,91%{transform:translateX(-184px)}100%{transform:translateX(0)}}
+#gen{display:grid;grid-template-columns:repeat(12,16px);gap:2px}
+#gen i{display:block;width:16px;height:16px;border-radius:2px;animation:dn 3.4s ease-in-out infinite}
+@keyframes dn{0%,100%{opacity:.14}50%{opacity:1}}
+#lang{font:800 clamp(2rem,5vw,2.8rem) var(--display);color:var(--fg);letter-spacing:-.02em}
+#lang span{display:inline-block;animation:rin .6s cubic-bezier(.2,.8,.2,1)}
+
+/* contact */
+.contact{background:var(--mag);color:var(--dark)}
+.contact .eyebrow{color:#4A1A48}
+.contact h2{font-size:clamp(2.6rem,9vw,7.5rem);line-height:.95}
+.cr{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.cc{display:flex;align-items:center;gap:.9rem;background:var(--dark);color:var(--fg);padding:.5rem .55rem .5rem 1.2rem;border-radius:999px;font:500 .95rem var(--mono);max-width:100%}
+.cc a{text-decoration:none}
+.cc button{font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.5rem .9rem;border-radius:999px;border:0;background:var(--mag);color:var(--dark);cursor:pointer}
+.contact .btn{background:var(--dark);border-color:var(--dark);color:var(--fg)}
+.contact .btn:hover{background:#000}
+.foot{padding-block:1.6rem;font:400 .72rem/1.6 var(--mono);letter-spacing:.06em;color:var(--mute);border-top:1px solid var(--line)}
+
+.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,79,206,.15),transparent);pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;will-change:transform}
+@media(pointer:coarse){.glow{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 36V6h8" stroke="#D44FCE" stroke-width="2"/><path d="M16 8h18v24H16zM16 8l8 10" stroke="#EEEDF6" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 22h6v8h-9z" fill="#D44FCE"/></svg>
+      MAROCHA IAN NYAATA
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reach">Reach</a></li>
+      <li><a href="#career">Career</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#work">Disciplines</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn sm" href="https://www.behance.net/iannyaata" target="_blank" rel="noopener">Behance &#8599;</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Portfolio &middot; Sub-Sahara &amp; West Africa</p>
+    <h1 class="name" aria-label="Marocha Ian Nyaata"><span class="ln" aria-hidden="true">MAROCHA</span><span class="ln" aria-hidden="true">IAN NYAATA</span></h1>
+    <p class="role">Creative Multimedia Designer</p>
+    <p class="lead">Strategy, story and <span class="rot" id="rot"><span>motion</span></span></p>
+    <div class="cta">
+      <a class="btn" href="https://www.behance.net/iannyaata" target="_blank" rel="noopener">Open the Behance portfolio &#8599;</a>
+      <a class="btn ghost" href="#career">Scrub the career &rarr;</a>
+    </div>
+    <p class="hint" id="hint">Move through the field. Click to send a ripple.</p>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="tk" id="tk"></div>
+</div>
+
+<section class="band paper" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Strategy first, <em>craft</em> all the way through.</h2>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="About me">
+        <button class="tab" role="tab" id="t-strategy" data-t="strategy" aria-selected="true" aria-controls="tabpanel">Strategy</button>
+        <button class="tab" role="tab" id="t-craft" data-t="craft" aria-selected="false" aria-controls="tabpanel">Craft</button>
+        <button class="tab" role="tab" id="t-reach" data-t="reach" aria-selected="false" aria-controls="tabpanel">Reach</button>
+      </div>
+      <p id="tabpanel" role="tabpanel" aria-labelledby="t-strategy">Creative designer and strategic communications expert with 4+ years shaping brand narratives, positioning messages and building multi-channel communication across African markets. I define the objective, shape the message, understand the audience, then pick the channels and formats that deliver it.</p>
+      <div class="stats">
+        <div class="stat"><b data-to="4" data-s="+">4+</b><span>years in brand communication</span></div>
+        <div class="stat"><b data-to="8">8</b><span>African markets served</span></div>
+        <div class="stat"><b data-to="60" data-s="+">60+</b><span>brands in one regional system</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reach">
+  <div class="wrap">
+    <p class="eyebrow">Reach</p>
+    <h2>Eight markets, one brand system.</h2>
+    <div class="reach">
+      <div>
+        <div class="mapbox" id="mapbox"><canvas id="map" aria-label="Dot map of Africa with the markets named in the profile" role="img"></canvas></div>
+        <p class="cap-note">Markets named in the profile. Hover the dots, click a node.</p>
+      </div>
+      <div>
+        <div class="cl" id="cl" role="group" aria-label="Choose a market"></div>
+        <div class="card" id="mcard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="career" style="background:var(--bg);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="tl-head">
+      <div>
+        <p class="eyebrow">Career</p>
+        <h2>Scrub through the edit.</h2>
+        <p class="lede">Drag the playhead along the ruler, or press play. Each clip is a role. Diamonds are qualifications.</p>
+      </div>
+      <button class="btn" id="play" type="button">&#9654; Play career</button>
+    </div>
+    <div class="tl-scroll">
+      <div class="tl">
+        <div class="area" id="area">
+          <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Career timeline" aria-valuemin="0" aria-valuemax="85" aria-valuenow="85"></div>
+          <div class="lane work" id="lane-work"><span class="lane-lab">WORK</span></div>
+          <div class="lane study" id="lane-study"><span class="lane-lab">STUDY</span></div>
+          <div class="ph" id="ph"><span class="ph-tag" id="phTag">NOV 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band paper" id="toolkit">
+  <div class="wrap" style="--x:0">
+    <p class="eyebrow">Toolkit</p>
+    <h2>On the <em style="font-style:normal;color:var(--magd)">mixing desk.</em></h2>
+    <p class="lede" style="color:#3B4360">Drag a fader to push a level. Reset puts them back where my CV has them.</p>
+    <div class="desk" id="desk" style="background:var(--bg2)"></div>
+    <div class="desk-ctl">
+      <span class="mono" style="font-size:.72rem;color:#3B4360;letter-spacing:.1em">ARROW KEYS WORK TOO</span>
+      <button class="btn ghost" id="reset" type="button" style="color:var(--ink);border-color:#8E94AB">Reset levels</button>
+    </div>
+    <div class="groups" style="color:var(--ink)">
+      <div><h3>Social media &amp; strategy</h3><span class="chip" style="border-color:#8E94AB">Content calendars</span><span class="chip" style="border-color:#8E94AB">Platform analytics</span><span class="chip" style="border-color:#8E94AB">Social media management</span><span class="chip" style="border-color:#8E94AB">Hootsuite</span><span class="chip" style="border-color:#8E94AB">Mailchimp</span><span class="chip" style="border-color:#8E94AB">SEO</span><span class="chip" style="border-color:#8E94AB">WordPress</span></div>
+      <div><h3>Communications</h3><span class="chip" style="border-color:#8E94AB">Brand guardianship</span><span class="chip" style="border-color:#8E94AB">Integrated communications strategy</span><span class="chip" style="border-color:#8E94AB">Messaging frameworks</span><span class="chip" style="border-color:#8E94AB">Stakeholder communications</span></div>
+      <div><h3>Content &amp; design</h3><span class="chip" style="border-color:#8E94AB">Adobe Creative Suite</span><span class="chip" style="border-color:#8E94AB">Canva</span><span class="chip" style="border-color:#8E94AB">Figma</span><span class="chip" style="border-color:#8E94AB">Motion graphics</span><span class="chip" style="border-color:#8E94AB">Video production</span><span class="chip" style="border-color:#8E94AB">Data visualisation</span><span class="chip" style="border-color:#8E94AB">Infographic design</span><span class="chip" style="border-color:#8E94AB">Higgsfield</span><span class="chip" style="border-color:#8E94AB">OpenArt AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="eyebrow">Disciplines</p>
+    <h2>Six things I do, in motion.</h2>
+    <p class="lede">Finished project files live on Behance. This is what the work is made of.</p>
+    <div class="tiles">
+      <article class="tile">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true"><g class="spin"><circle cx="100" cy="60" r="50" fill="none" stroke="#2B3555" stroke-dasharray="3 6"/><circle cx="100" cy="60" r="36" fill="none" stroke="#2B3555"/><circle cx="100" cy="10" r="3" fill="#D44FCE"/></g><path d="M78 38h34l20 22-20 22H78z" fill="none" stroke="#EEEDF6" stroke-width="3" stroke-linejoin="round"/><rect x="92" y="52" width="16" height="16" fill="#D44FCE"/></svg></div>
+        <h3>Brand systems</h3>
+        <p>Branding, packaging, guidelines and toolkits that stay consistent across 8 markets and 60+ brands.</p>
+      </article>
+      <article class="tile">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100H180M20 100V16" stroke="#2B3555" fill="none"/><path d="M20 100C80 100 90 20 180 20" stroke="#EEEDF6" stroke-width="2" fill="none"/><circle r="6" fill="#D44FCE"><animateMotion dur="2.6s" repeatCount="indefinite" path="M20 100C80 100 90 20 180 20" calcMode="spline" keyTimes="0;1" keySplines=".6 0 .4 1"/></circle></svg></div>
+        <h3>Motion &amp; animation</h3>
+        <p>2D motion graphics, animated typography, compositing and colour grading, delivered campaign-ready.</p>
+      </article>
+      <article class="tile">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true"><g fill="#D44FCE"><rect class="b" x="24" y="30" width="18" height="70" style="animation-delay:0s"/><rect class="b" x="50" y="30" width="18" height="70" style="animation-delay:.3s"/><rect class="b" x="76" y="30" width="18" height="70" style="animation-delay:.6s"/><rect class="b" x="102" y="30" width="18" height="70" style="animation-delay:.9s"/><rect class="b" x="128" y="30" width="18" height="70" style="animation-delay:1.2s"/><rect class="b" x="154" y="30" width="18" height="70" style="animation-delay:1.5s"/></g><path d="M20 104H180" stroke="#2B3555"/></svg></div>
+        <h3>Social communication</h3>
+        <p>Content strategy, production, scheduling and analytics. Ghana social run end to end at @mega_we_care_gh.</p>
+      </article>
+      <article class="tile">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><clipPath id="scr"><rect x="56" y="21" width="88" height="78" rx="3"/></clipPath></defs><rect x="50" y="15" width="100" height="90" rx="8" fill="none" stroke="#EEEDF6" stroke-width="2.5"/><g clip-path="url(#scr)"><g class="slide"><rect x="56" y="21" width="88" height="78" fill="#D44FCE"/><rect x="148" y="21" width="88" height="78" fill="#8DB4FF"/><rect x="240" y="21" width="88" height="78" fill="#8F2589"/></g></g></svg></div>
+        <h3>Digital detailing</h3>
+        <p>A tablet aid that replaced hard-copy detailing books for Medical Representatives, with content that updates.</p>
+      </article>
+      <article class="tile">
+        <div class="art"><div id="gen" aria-hidden="true"></div></div>
+        <h3>Generative AI workflows</h3>
+        <p>Higgsfield and OpenArt AI, used from creative direction through to finished assets.</p>
+      </article>
+      <article class="tile">
+        <div class="art"><div id="lang" aria-hidden="true"><span>Bonjour</span></div></div>
+        <h3>Francophone &amp; local voice</h3>
+        <p>French-language collaterals for DRC Congo, and messaging shaped to each market's audience.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Got a brief? Send it.</h2>
+    <div class="cr">
+      <div class="cc"><a href="mailto:nyaataian@gmail.com" id="em">nyaataian@gmail.com</a><button type="button" data-copy="nyaataian@gmail.com" data-src="#em">Copy</button></div>
+      <div class="cc"><span id="ph1">+254 718 04 91 86</span><button type="button" data-copy="+254718049186" data-src="#ph1">Copy</button></div>
+    </div>
+    <div class="cr">
+      <a class="btn" href="https://www.behance.net/iannyaata" target="_blank" rel="noopener">See the work on Behance &#8599;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">References available on request. Earlier schooling: Machakos Boys' High School (KCSE), Visa Oshwal Academy (KCPE).</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+if(reduce){$$('animateMotion').forEach(function(n){n.remove()})}
+
+/* hint for touch */
+if(matchMedia('(pointer:coarse)').matches){$('#hint').textContent='Touch the field to send a ripple.'}
+
+/* hero name: split into letters */
+$$('.name .ln').forEach(function(ln){
+  var t=ln.textContent;ln.textContent='';
+  t.split('').forEach(function(c){
+    var s=document.createElement('span');
+    if(c===' '){s.className='sp'}else{s.className='ch';s.textContent=c}
+    ln.appendChild(s);
+  });
+});
+
+/* hero name: shrink to fit so both lines are always fully visible */
+(function(){
+  var name=$('.name'),lines=$$('.ln',name),last=0;
+  function fit(){
+    lines.forEach(function(ln){ln.style.fontSize=''});
+    name.style.fontSize='';
+    var base=parseFloat(getComputedStyle(name).fontSize),avail=name.clientWidth*.96,ws=[],wl=0;
+    lines.forEach(function(ln){
+      var k=ln.children;
+      if(!k.length){ws.push(0);return}
+      var a=k[0].getBoundingClientRect(),b=k[k.length-1].getBoundingClientRect(),w=b.right-a.left;
+      ws.push(w);wl=Math.max(wl,w);
+    });
+    var T=Math.min(wl,avail);
+    lines.forEach(function(ln,i){if(ws[i])ln.style.fontSize=(base*T/ws[i])+'px'});
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  if('ResizeObserver' in window){
+    new ResizeObserver(function(){var cw=name.parentNode.clientWidth;if(cw===last)return;last=cw;fit()}).observe(name.parentNode);
+  }else{addEventListener('resize',fit)}
+})();
+
+/* rotating word */
+(function(){
+  var words=['motion','branding','social','animation','generative AI','packaging','photography'],i=0,rot=$('#rot');
+  if(reduce)return;
+  setInterval(function(){i=(i+1)%words.length;rot.innerHTML='';var s=document.createElement('span');s.textContent=words[i];rot.appendChild(s)},2200);
+})();
+
+/* ticker */
+(function(){
+  var items=['Brand communication','Motion graphics','2D animation','Social media','Photography','Videography','Packaging','Generative AI workflows','French-language collaterals','Digital detailing aids'];
+  var html='';for(var k=0;k<2;k++){items.forEach(function(t){html+='<span>'+t+'</span>'})}
+  $('#tk').innerHTML=html;
+})();
+
+/* scroll progress + cursor glow */
+(function(){
+  var nav=$('.nav');
+  function prog(){var m=document.documentElement.scrollHeight-innerHeight;nav.style.setProperty('--p',m>0?clamp(scrollY/m,0,1):0)}
+  addEventListener('scroll',prog,{passive:true});prog();
+  var glow=$('.glow');
+  addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;glow.style.opacity=1;glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+})();
+
+/* hero dot field */
+(function(){
+  var hero=$('.hero'),cv=$('#field'),ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=1,cols=0,rows=0,gap=30,mx=-9999,my=-9999,ripples=[],vis=true;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    gap=W<600?24:30;cols=Math.ceil(W/gap)+1;rows=Math.ceil(H/gap)+1;
+    if(reduce)frame(0);
+  }
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    for(var j=0;j<rows;j++){for(var i=0;i<cols;i++){
+      var x=i*gap,y=j*gap,ox=0,oy=0,inf=0;
+      var dx=x-mx,dy=y-my,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<190){inf=1-d/190;var f=inf*inf*24;ox=(dx/d*f)||0;oy=(dy/d*f)||0}
+      for(var r=0;r<ripples.length;r++){
+        var rp=ripples[r],age=t-rp.t0,rad=age*.45;
+        var rx=x-rp.x,ry=y-rp.y,dd=Math.sqrt(rx*rx+ry*ry);
+        var band=Math.exp(-Math.pow((dd-rad)/40,2))*(1-age/1600);
+        if(band>0){inf=Math.max(inf,band);var ff=band*18;ox+=rx/(dd||1)*ff;oy+=ry/(dd||1)*ff}
+      }
+      var amb=reduce?0:(Math.sin(i*.35+t*.0012)+Math.sin(j*.4-t*.0009))*.25;
+      var rad2=Math.max(.6,1.1+amb*.5+inf*3.3);
+      ctx.fillStyle=inf>.02?'rgba(212,79,206,'+(.35+inf*.65).toFixed(2)+')':'rgba(163,170,196,'+(.24+amb*.09).toFixed(2)+')';
+      ctx.beginPath();ctx.arc(x+ox,y+oy,rad2,0,6.2832);ctx.fill();
+    }}
+    ripples=ripples.filter(function(r){return t-r.t0<1600});
+  }
+  function loop(t){if(vis&&!reduce)frame(t);requestAnimationFrame(loop)}
+  function pos(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(reduce)frame(performance.now())}
+  hero.addEventListener('pointermove',pos);
+  hero.addEventListener('pointerdown',function(e){pos(e);ripples.push({x:mx,y:my,t0:performance.now()})});
+  hero.addEventListener('pointerleave',function(){mx=my=-9999;if(reduce)frame(0)});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero)}
+  if('ResizeObserver' in window){new ResizeObserver(size).observe(hero)}else{addEventListener('resize',size)}
+  size();
+  if(!reduce){requestAnimationFrame(loop);setTimeout(function(){ripples.push({x:W*.72,y:H*.42,t0:performance.now()})},600)}
+})();
+
+/* about tabs */
+(function(){
+  var txt={
+    strategy:'Creative designer and strategic communications expert with 4+ years shaping brand narratives, positioning messages and building multi-channel communication across African markets. I define the objective, shape the message, understand the audience, then pick the channels and formats that deliver it.',
+    craft:'Brand communication, advertising, marketing, social media, motion graphics, animation, photography, videography, digital media and design, plus Generative AI workflows with Higgsfield and OpenArt AI. I move from creative direction to execution, turning complex ideas into clear, culturally relevant narratives.',
+    reach:'Regional experience across Kenya, Uganda, Rwanda, Tanzania, Ghana and Francophone markets like DRC Congo, including French-language collaterals. I work with multidisciplinary teams to deliver communication with a purpose, from campaigns and brand narratives to content at scale.'
+  };
+  var tabs=$$('.tab'),panel=$('#tabpanel');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    panel.textContent=txt[b.dataset.t];panel.setAttribute('aria-labelledby',b.id);
+  })});
+  /* count-up */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      if(reduce)return;
+      var el=e.target,to=+el.dataset.to,suf=el.dataset.s||'',t0=performance.now();
+      (function s(n){var p=clamp((n-t0)/1200,0,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(s)})(t0);
+    })},{threshold:.6});
+    $$('[data-to]').forEach(function(el){io.observe(el)});
+  }
+})();
+
+/* market map */
+(function(){
+  var cv=$('#map'),ctx=cv.getContext('2d'),box=$('#mapbox');
+  var AF=[[-5.9,35.8],[-2,35.1],[3,36.8],[10,37.3],[11.1,37.2],[10.3,34],[11,33.2],[15.2,32.3],[19,30.4],[20.1,32.3],[23,32.7],[25,31.7],[29,30.9],[32.3,31.3],[32.5,30],[33.5,27.5],[35.5,24],[37,21],[38.5,18],[39.5,15.6],[41.5,13.5],[43.2,12.5],[43,11.6],[44.3,10.5],[47,11.2],[51.2,11.8],[50.8,10.2],[49,6],[47.5,3.5],[45,2],[42,-0.7],[40.2,-2.8],[39,-5],[39.4,-8],[40.4,-10.5],[40.6,-14.5],[37,-18],[35,-20],[35.4,-23.8],[32.9,-25.8],[32.8,-28.5],[30,-31.2],[27,-33.4],[22,-34.1],[18.4,-34.2],[18,-31.5],[16.5,-28.6],[15,-26.4],[14.4,-22.8],[11.9,-17.3],[13.8,-11.5],[13.2,-8.5],[12.3,-6],[11.8,-4.5],[9,-1.5],[9.3,1],[9.6,3.9],[8.5,4.6],[6,4.3],[4,6.4],[1.6,6.2],[-1,4.8],[-3,5.1],[-5.5,5.1],[-7.8,4.4],[-9.5,5.5],[-11.5,6.9],[-13.2,8.5],[-15,11],[-16.7,12.4],[-17.4,14.7],[-16.6,16.5],[-16.2,19.5],[-17,21],[-15,24],[-13,27.7],[-11,28.5],[-9.9,29.5],[-9.8,31.5],[-8.5,33.3],[-6.8,34.2]];
+  var MAD=[[49.3,-12],[50.4,-15.5],[47.2,-25],[45,-25.4],[43.3,-22],[44.5,-16.5],[47,-15]];
+  function inside(p,x,y){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+  var LON0=-19,LON1=53,LAT0=-36,LAT1=38,pts=[];
+  for(var la=LAT1;la>=LAT0;la-=1.7){for(var lo=LON0;lo<=LON1;lo+=1.7){if(inside(AF,lo,la)||inside(MAD,lo,la))pts.push([lo,la])}}
+  var NODES=[
+    {id:'ke',n:'Kenya',lon:37.8,lat:0.4,tag:'Starting point',lx:12,ly:4,al:'left',text:'KICD, Simpet Kenya and Red Giant Media Agency all sit here: 2D animation, graphic design and motion graphics before the regional role.'},
+    {id:'ug',n:'Uganda',lon:32.4,lat:1.6,tag:'Regional brand system',lx:0,ly:-12,al:'center',text:'One of the markets served by a shared brand communication system: consistent, adaptable design assets across 60+ brands, built with Brand Managers and Country Managers.'},
+    {id:'rw',n:'Rwanda',lon:29.9,lat:-2,tag:'Regional brand system',lx:0,ly:20,al:'center',text:'Part of the same regional system, where every market gets assets that adapt to local needs without breaking brand consistency.'},
+    {id:'tz',n:'Tanzania',lon:34.8,lat:-6.2,tag:'Regional brand system',lx:12,ly:4,al:'left',text:'Another market in the regional creative system, supporting brand communication from brief and concept through execution.'},
+    {id:'gh',n:'Ghana',lon:-1.2,lat:7.4,tag:'Social media lead',lx:0,ly:-12,al:'center',text:'Led social media communication end to end: content strategy, production, scheduling, analytics and reporting, with audience insight feeding the creative on @mega_we_care_gh.'},
+    {id:'cd',n:'DRC Congo',lon:23.5,lat:-2.5,tag:'French-language collaterals',lx:0,ly:-12,al:'center',text:'A Francophone market. Developed French-language collaterals so brand communication landed in the audience’s own language and context.'}
+  ];
+  var W=0,H=0,dpr=1,mx=-999,my=-999,vis=true,sel='ke',hov=null;
+  var X=function(lon){return (lon-LON0)/(LON1-LON0)*W},Y=function(lat){return (LAT1-lat)/(LAT1-LAT0)*H};
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(reduce)draw(0)}
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var x=X(pts[i][0]),y=Y(pts[i][1]),dx=x-mx,dy=y-my,d=Math.sqrt(dx*dx+dy*dy),inf=d<70?1-d/70:0;
+      var sh=reduce?0:Math.sin(x*.03-t*.002)*.12;
+      ctx.fillStyle=inf>0?'rgba(212,79,206,'+(.4+inf*.6).toFixed(2)+')':'rgba(163,170,196,'+(.3+sh).toFixed(2)+')';
+      ctx.beginPath();ctx.arc(x,y,1.7+inf*2.6,0,6.2832);ctx.fill();
+    }
+    var hub=NODES[0],hx=X(hub.lon),hy=Y(hub.lat);
+    NODES.slice(1).forEach(function(n){
+      var nx=X(n.lon),ny=Y(n.lat),len=Math.sqrt((nx-hx)*(nx-hx)+(ny-hy)*(ny-hy));
+      var cx=(hx+nx)/2,cy=(hy+ny)/2-len*.35,on=(sel===n.id||sel==='ke');
+      ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo(cx,cy,nx,ny);
+      if(on){ctx.strokeStyle='rgba(212,79,206,.95)';ctx.lineWidth=1.8;ctx.setLineDash([6,6]);ctx.lineDashOffset=-t*.03}
+      else{ctx.strokeStyle='rgba(212,79,206,.22)';ctx.lineWidth=1;ctx.setLineDash([])}
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);ctx.lineDashOffset=0;ctx.lineWidth=1;
+    ctx.font='500 11px "IBM Plex Mono",monospace';
+    NODES.forEach(function(n){
+      var x=X(n.lon),y=Y(n.lat),s=sel===n.id,h=hov===n;
+      if(s&&!reduce){var ph=(t%1400)/1400;ctx.strokeStyle='rgba(212,79,206,'+(1-ph).toFixed(2)+')';ctx.beginPath();ctx.arc(x,y,7+ph*18,0,6.2832);ctx.stroke()}
+      ctx.fillStyle='#D44FCE';ctx.beginPath();ctx.arc(x,y,s||h?7:5,0,6.2832);ctx.fill();
+      ctx.strokeStyle=s?'#EEEDF6':'rgba(238,237,246,.5)';ctx.lineWidth=s?2:1;ctx.stroke();ctx.lineWidth=1;
+      ctx.fillStyle=s||h?'#EEEDF6':'#A3AAC4';ctx.textAlign=n.al;ctx.fillText(n.n.toUpperCase(),x+n.lx,y+n.ly);
+    });
+  }
+  function loop(t){if(vis&&!reduce)draw(t);requestAnimationFrame(loop)}
+  function near(e,r){var b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top,best=null,bd=r;
+    NODES.forEach(function(n){var d=Math.sqrt(Math.pow(X(n.lon)-px,2)+Math.pow(Y(n.lat)-py,2));if(d<bd){bd=d;best=n}});
+    return {px:px,py:py,node:best}}
+  cv.addEventListener('pointermove',function(e){var r=near(e,16);mx=r.px;my=r.py;hov=r.node;cv.style.cursor=hov?'pointer':'default';if(reduce)draw(0)});
+  cv.addEventListener('pointerleave',function(){mx=my=-999;hov=null;if(reduce)draw(0)});
+  cv.addEventListener('click',function(e){var r=near(e,24);if(r.node)select(r.node.id)});
+  var cl=$('#cl'),card=$('#mcard');
+  NODES.forEach(function(n){
+    var b=document.createElement('button');b.type='button';b.className='cb';b.textContent=n.n;b.dataset.id=n.id;
+    b.addEventListener('click',function(){select(n.id)});cl.appendChild(b);
+  });
+  function select(id){
+    sel=id;var n=NODES.filter(function(x){return x.id===id})[0];
+    $$('.cb',cl).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false')});
+    card.innerHTML='<p class="sub">'+n.tag+'</p><h3>'+n.n+'</h3><p>'+n.text+'</p>';
+    if(reduce)draw(0);
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box)}
+  if('ResizeObserver' in window){new ResizeObserver(size).observe(box)}else{addEventListener('resize',size)}
+  size();select('ke');
+  if(!reduce)requestAnimationFrame(loop);
+})();
+
+/* career timeline */
+(function(){
+  var TOT=86,MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  var M=function(y,m){return (y-2019)*12+(m-10)};
+  var items=[
+    {id:'kicd',lane:'work',c:'45,212,191',s:M(2019,10),e:M(2020,6),row:0,b:'2D Animator',i:'KICD · Attachment',tag:'Attachment',t:'2D Animator',o:'Kenya Institute of Curriculum Development (KICD)',per:'Oct 2019 – May 2020',
+      pts:['Created 2D animated content for educational materials supporting the national curriculum.','Translated curriculum concepts and learning content into clear, engaging visual narratives.'],won:[]},
+    {id:'kimc',lane:'study',s:M(2021,7),e:M(2021,8),b:'KIMC',i:'Diploma · 2021',tag:'Education',t:'Diploma in 2D/3D Animation, Graphic Design & Game Development',o:'Kenya Institute of Mass Communication (KIMC)',per:'2021',
+      pts:['2D and 3D animation','Graphic design','Game development'],won:[],h1:'Covered'},
+    {id:'simpet',lane:'work',c:'255,176,64',s:M(2022,1),e:M(2022,8),row:0,b:'Graphic Designer',i:'Simpet Kenya',tag:'Role',t:'Graphic Designer',o:'Simpet Kenya Limited',per:'Jan – Jul 2022',
+      pts:['Designed brand and marketing materials for print and digital platforms.','Translated briefs and brand requirements into clear, visually engaging communication.'],
+      won:['Produced promotional graphics, layouts, digital assets and print-ready artwork.','Adapted materials across formats while keeping brand consistency, and delivered on time for day-to-day marketing.']},
+    {id:'red',lane:'work',c:'255,107,107',s:M(2022,8),e:M(2022,12),row:1,b:'Motion Graphics',i:'Red Giant Media',tag:'Role',t:'Motion Graphics Designer',o:'Red Giant Media Agency · Nairobi, Kenya',per:'Aug – Nov 2022',
+      pts:['Developed motion graphics, video and visual communication for advertising, social and brand activation campaigns across client sectors.','Created 2D motion, animated typography, transitions, compositing and short-form video.','Managed post-production: compositing, colour grading, audio-visual sync and final delivery.','Adapted assets for digital formats, social platforms and activations.'],
+      won:['Delivered campaign-ready motion, video and activation assets across diverse sectors with consistent brand direction.','Helped turn campaign ideas into digital and on-ground brand experiences.']},
+    {id:'mega',lane:'work',s:M(2023,1),e:TOT,inline:'Mega Life Sciences · Multimedia Creative Designer',tag:'Current role',t:'Multimedia Creative Designer',o:'Mega Life Sciences PLC · Sub-Sahara & West Africa',per:'Jan 2023 – Present',
+      pts:['Drive brand communication and creative development across 8 African markets with Brand Managers, Country Managers and global teams.','Turn complex scientific and pharmaceutical information into clear communication that informs and prompts action.','Lead Ghana social media: content strategy, production, scheduling, analytics and reporting.','Build branding, packaging, campaigns, motion, print and presentations end to end, with messaging frameworks and guidelines that hold across markets.'],
+      won:['Introduced a tablet-based communication aid for Medical Representatives, replacing hard-copy detailing books with flexible, updatable brand content.','Established a regional creative system with consistent, adaptable design assets for 60+ brands across 8 markets.','Fed audience research and social analytics into creative decisions (@mega_we_care_gh).']},
+    {id:'mor',lane:'study',s:M(2024,7),e:M(2024,8),b:'Moringa School',i:'Data science · 2024',tag:'Education',t:'Data Science, Data Visualisation & Computational Design',o:'Moringa School',per:'2024',
+      pts:['Data science','Data visualisation','Computational design'],won:[],h1:'Covered'},
+    {id:'anu',lane:'study',s:M(2026,10),e:M(2026,11),rt:1,row:0,b:'Africa Nazarene University',i:'Degree · Oct 2026',tag:'Education',t:'Bachelor of Mass Communication',o:'Africa Nazarene University · Broadcast Journalism & Public Relations Option',per:'Conferred 25 October 2026',
+      pts:['Broadcast Journalism and Public Relations option','Second Class Honours (Lower Division)'],won:[],h1:'Degree'}
+  ];
+  var area=$('#area'),ruler=$('#ruler'),ph=$('#ph'),tag=$('#phTag'),detail=$('#detail'),playBtn=$('#play');
+  var v=85.5,cur=null,raf=0,playing=false,scrub=false;
+  /* ticks */
+  [[0,''],[3,'2020'],[15,'2021'],[27,'2022'],[39,'2023'],[51,'2024'],[63,'2025'],[75,'2026']].forEach(function(t){
+    var d=document.createElement('div');d.className='tick';d.style.left=(t[0]/TOT*100)+'%';d.textContent=t[1];ruler.appendChild(d);
+    if(t[0]>0){var g=document.createElement('div');g.className='gl';g.style.left=(t[0]/TOT*100)+'%';area.insertBefore(g,area.firstChild)}
+  });
+  /* clips */
+  items.forEach(function(it){
+    var b=document.createElement('button');b.type='button';b.className='clip'+(it.lane==='study'?' study':'');
+    if(it.c)b.style.setProperty('--c',it.c);    b.style.left=(it.s/TOT*100)+'%';
+    b.style.width=it.lane==='study'?'0':(((it.e-it.s)/TOT*100)+'%');
+    b.setAttribute('aria-label',it.t+', '+it.o+', '+it.per);
+    var h='<span class="bar">'+(it.inline||'')+'</span>';
+    if(!it.inline)h+='<span class="flag'+(it.rt?' rt':'')+'" style="--row:'+(it.row||0)+'"><b>'+it.b+'</b>'+it.i+'</span>';
+    b.innerHTML=h;
+    b.addEventListener('click',function(){stop();glide(Math.min(it.s+(it.e-it.s)/2,85.5))});
+    $('#lane-'+it.lane).appendChild(b);it.el=b;
+  });
+  function li(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+  function render(it){
+    detail.classList.remove('swap');void detail.offsetWidth;detail.classList.add('swap');
+    var right='<p class="sub">'+(it.h1||'What I do')+'</p><ul>'+li(it.pts)+'</ul>';
+    if(it.won.length)right+='<p class="sub">Highlights</p><ul>'+li(it.won)+'</ul>';
+    detail.innerHTML='<div><p class="sub">'+it.tag+'</p><h3>'+it.t+'</h3><p class="org">'+it.o+'</p><p class="per mono">'+it.per+'</p></div><div>'+right+'</div>';
+  }
+  function dist(it){return v<it.s?it.s-v:(v>=it.e?v-it.e+.001:0)}
+  function pick(){
+    var best=items[0],bd=1e9;
+    items.forEach(function(it){var d=dist(it);if(d<bd||(d===bd&&it.lane==='study')){bd=d;best=it}});
+    if(best!==cur){cur=best;items.forEach(function(it){it.el.classList.toggle('on',it===best)});render(best)}
+  }
+  function set(nv){
+    v=clamp(nv,0,TOT-.01);ph.style.left=(v/TOT*100)+'%';
+    var n=Math.floor(v)+2019*12+9,lab=MON[n%12]+' '+Math.floor(n/12);
+    tag.textContent=lab;ruler.setAttribute('aria-valuenow',Math.floor(v));ruler.setAttribute('aria-valuetext',lab);pick();
+  }
+  function label(){playBtn.innerHTML=playing?'&#10074;&#10074; Pause':'&#9654; Play career'}
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;playing=false;label()}
+  function run(from,to,dur,isPlay){
+    var t0=performance.now();
+    (function step(n){
+      var p=clamp((n-t0)/dur,0,1),e=isPlay?p:1-Math.pow(1-p,3);
+      set(from+(to-from)*e);
+      if(p<1)raf=requestAnimationFrame(step);else{raf=0;playing=false;label()}
+    })(t0);
+  }
+  function glide(to){if(reduce){set(to);return}run(v,to,500,false)}
+  playBtn.addEventListener('click',function(){
+    if(playing){stop();return}
+    stop();playing=true;label();set(0);run(0,85.5,11000,true);
+  });
+  function fromX(cx){var r=area.getBoundingClientRect();return clamp((cx-r.left)/r.width*TOT,0,TOT-.01)}
+  function bind(el){
+    el.addEventListener('pointerdown',function(e){stop();scrub=true;el.setPointerCapture(e.pointerId);set(fromX(e.clientX));e.preventDefault()});
+    el.addEventListener('pointermove',function(e){if(scrub)set(fromX(e.clientX))});
+    ['pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){scrub=false})});
+  }
+  bind(ruler);bind(tag);
+  ruler.addEventListener('keydown',function(e){
+    var k=e.key,st=e.shiftKey?6:1;
+    if(k==='ArrowRight'||k==='ArrowUp'){stop();set(v+st)}
+    else if(k==='ArrowLeft'||k==='ArrowDown'){stop();set(v-st)}
+    else if(k==='Home'){stop();set(0)}
+    else if(k==='End'){stop();set(85.5)}
+    else return;
+    e.preventDefault();
+  });
+  label();set(85.5);
+})();
+
+/* mixing desk */
+(function(){
+  var sk=[['Creativity',1],['Branding',1],['Time Management',.92],['Passion',1],['Digital Media',.96],['Leadership',.93],['Photography',.78],['Web',.64],['3D Modeling',.74]];
+  var desk=$('#desk'),chs=[];
+  function paint(o,jit){
+    var lit=Math.round(clamp(o.v+(jit||0),0,1)*12);
+    o.segs.forEach(function(s,i){s.className='seg'+(i<lit?(i>=9?' hi':' on'):'')});
+    o.fd.style.setProperty('--v',o.v);o.fd.setAttribute('aria-valuenow',Math.round(o.v*100));o.vl.textContent=(o.v*10).toFixed(1);
+  }
+  sk.forEach(function(s){
+    var el=document.createElement('div');el.className='ch';
+    el.innerHTML='<div class="mt">'+new Array(13).join('<i class="seg"></i>')+'</div><div class="fd" role="slider" tabindex="0" aria-label="'+s[0]+'" aria-valuemin="0" aria-valuemax="100"><span class="cap"></span></div><b class="val mono"></b><span class="nm" style="color:#B9BED3">'+s[0]+'</span>';
+    desk.appendChild(el);
+    var o={def:s[1],v:s[1],segs:$$('.seg',el),fd:$('.fd',el),vl:$('.val',el)};
+    function fromY(e){var r=o.fd.getBoundingClientRect();o.v=clamp(1-(e.clientY-r.top-11)/128,0,1);paint(o)}
+    var down=false;
+    o.fd.addEventListener('pointerdown',function(e){down=true;o.fd.setPointerCapture(e.pointerId);fromY(e);e.preventDefault()});
+    o.fd.addEventListener('pointermove',function(e){if(down)fromY(e)});
+    ['pointerup','pointercancel'].forEach(function(n){o.fd.addEventListener(n,function(){down=false})});
+    o.fd.addEventListener('keydown',function(e){
+      var k=e.key;
+      if(k==='ArrowUp'||k==='ArrowRight')o.v=clamp(o.v+.05,0,1);
+      else if(k==='ArrowDown'||k==='ArrowLeft')o.v=clamp(o.v-.05,0,1);
+      else if(k==='Home')o.v=0;else if(k==='End')o.v=1;else return;
+      paint(o);e.preventDefault();
+    });
+    chs.push(o);paint(o);
+  });
+  $('#reset').addEventListener('click',function(){chs.forEach(function(o){o.v=o.def;paint(o)})});
+  if(!reduce){setInterval(function(){chs.forEach(function(o){paint(o,(Math.random()-.5)*.16)})},170)}
+})();
+
+/* discipline tiles */
+(function(){
+  var g=$('#gen');
+  for(var r=0;r<6;r++){for(var c=0;c<12;c++){
+    var d=document.createElement('i'),k=(c+r)/16;
+    d.style.background='hsl('+Math.round(305-k*85)+' 70% '+Math.round(48+k*10)+'%)';
+    d.style.animationDelay=(((c*7+r*13)%17)*.15).toFixed(2)+'s';
+    g.appendChild(d);
+  }}
+  var lw=['Bonjour','Habari','Akwaaba','Hello'],li=0,le=$('#lang');
+  if(!reduce){setInterval(function(){li=(li+1)%lw.length;le.innerHTML='';var s=document.createElement('span');s.textContent=lw[li];le.appendChild(s)},1800)}
+})();
+
+/* copy buttons */
+$$('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(ok){
+      if(!ok){var src=$(b.dataset.src);if(src){var r=document.createRange();r.selectNodeContents(src);var s=getSelection();s.removeAllRanges();s.addRange(r)}}
+      var old=b.textContent;b.textContent=ok?'Copied':'Selected';setTimeout(function(){b.textContent=old},1600);
+    };
+    try{navigator.clipboard.writeText(b.dataset.copy).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+});
+})();
+</script>
+
+</body>
+</html>
