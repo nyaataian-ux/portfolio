@@ -701,6 +701,18 @@ $$('.name .ln').forEach(function(ln){
     o.segs.forEach(function(s,i){s.className='seg'+(i<lit?(i>=9?' hi':' on'):'')});
     o.fd.style.setProperty('--v',o.v);o.fd.setAttribute('aria-valuenow',Math.round(o.v*100));o.vl.textContent=(o.v*10).toFixed(1);
   }
+  var resetRaf=0;
+  function cancelReset(){if(resetRaf){cancelAnimationFrame(resetRaf);resetRaf=0}}
+  function slideBack(){
+    cancelReset();
+    if(reduce){chs.forEach(function(o){o.v=o.def;paint(o)});return}
+    var from=chs.map(function(o){return o.v}),t0=performance.now(),dur=800;
+    (function step(n){
+      var p=clamp((n-t0)/dur,0,1),e=1-Math.pow(1-p,3);
+      chs.forEach(function(o,i){o.v=from[i]+(o.def-from[i])*e;paint(o)});
+      if(p<1)resetRaf=requestAnimationFrame(step);else resetRaf=0;
+    })(t0);
+  }
   sk.forEach(function(s){
     var el=document.createElement('div');el.className='ch';
     el.innerHTML='<div class="mt">'+new Array(13).join('<i class="seg"></i>')+'</div><div class="fd" role="slider" tabindex="0" aria-label="'+s[0]+'" aria-valuemin="0" aria-valuemax="100"><span class="cap"></span></div><b class="val mono"></b><span class="nm" style="color:#B9BED3">'+s[0]+'</span>';
@@ -708,11 +720,11 @@ $$('.name .ln').forEach(function(ln){
     var o={def:s[1],v:s[1],segs:$$('.seg',el),fd:$('.fd',el),vl:$('.val',el)};
     function fromY(e){var r=o.fd.getBoundingClientRect();o.v=clamp(1-(e.clientY-r.top-11)/128,0,1);paint(o)}
     var down=false;
-    o.fd.addEventListener('pointerdown',function(e){down=true;o.fd.setPointerCapture(e.pointerId);fromY(e);e.preventDefault()});
+    o.fd.addEventListener('pointerdown',function(e){cancelReset();down=true;o.fd.setPointerCapture(e.pointerId);fromY(e);e.preventDefault()});
     o.fd.addEventListener('pointermove',function(e){if(down)fromY(e)});
     ['pointerup','pointercancel'].forEach(function(n){o.fd.addEventListener(n,function(){down=false})});
     o.fd.addEventListener('keydown',function(e){
-      var k=e.key;
+      var k=e.key;cancelReset();
       if(k==='ArrowUp'||k==='ArrowRight')o.v=clamp(o.v+.05,0,1);
       else if(k==='ArrowDown'||k==='ArrowLeft')o.v=clamp(o.v-.05,0,1);
       else if(k==='Home')o.v=0;else if(k==='End')o.v=1;else return;
@@ -720,7 +732,7 @@ $$('.name .ln').forEach(function(ln){
     });
     chs.push(o);paint(o);
   });
-  $('#reset').addEventListener('click',function(){chs.forEach(function(o){o.v=o.def;paint(o)})});
+  $('#reset').addEventListener('click',slideBack);
   if(!reduce){setInterval(function(){chs.forEach(function(o){paint(o,(Math.random()-.5)*.16)})},170)}
 })();
 
